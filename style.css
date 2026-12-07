@@ -1,0 +1,40 @@
+/* Mengatur variabel warna utama aplikasi. */
+:root { --navy: #152238; --blue: #2563eb; --soft: #f5f7fb; --line: #e5e9f0; --muted: #6b7280; --green: #15803d; --red: #dc2626; }
+/* Mengatur box sizing agar ukuran elemen lebih mudah dikendalikan. */
+* { box-sizing: border-box; }
+/* Mengatur tampilan dasar halaman. */
+body { margin: 0; background: var(--soft); color: var(--navy); font: 14px/1.5 Arial, sans-serif; }
+/* Membatasi lebar konten dan memberi jarak halaman. */
+.container { max-width: 1180px; margin: 0 auto; padding: 38px 22px 28px; }
+/* Menata bagian kepala aplikasi. */
+.hero { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+.hero.compact { margin-bottom: 24px; }
+/* Membuat logo sederhana sebagai pengganti gambar eksternal. */
+.logo { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(135deg, #2563eb, #7c3aed); color: white; font-size: 26px; font-weight: 800; }
+/* Mengatur teks kecil penanda bagian. */
+.eyebrow { margin: 0 0 3px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+/* Mengatur judul utama dan teks pendukung. */
+h1, h2, p { margin-top: 0; } h1 { margin-bottom: 5px; font-size: clamp(25px, 4vw, 36px); } h2 { margin-bottom: 0; font-size: 20px; } .subtitle { margin-bottom: 0; color: var(--muted); }
+/* Menata kartu statistik. */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.stat-card, .panel, .profile-card { border: 1px solid var(--line); border-radius: 15px; background: white; box-shadow: 0 8px 24px #15223808; }
+.stat-card { padding: 20px; } .stat-card span { color: var(--muted); } .stat-card strong { display: block; margin-top: 5px; font-size: 28px; }
+/* Mengatur panel formulir dan tabel. */
+.panel { padding: 22px; margin-bottom: 20px; } .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 18px; }
+.form-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) auto; align-items: end; gap: 12px; }
+/* Mengatur label dan input formulir. */
+label { display: grid; gap: 7px; color: var(--muted); font-size: 12px; font-weight: 700; } input { width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 11px 12px; color: var(--navy); font: inherit; outline: none; } input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px #2563eb18; }
+/* Mengatur tombol dan tautan tombol. */
+.button { display: inline-block; border: 0; border-radius: 9px; padding: 11px 15px; cursor: pointer; font-weight: 700; text-decoration: none; } .button-primary { background: var(--blue); color: white; } .button-muted { background: #eef2ff; color: var(--blue); }
+/* Membuat tabel dapat digeser pada layar kecil. */
+.table-wrap { overflow-x: auto; } table { width: 100%; border-collapse: collapse; min-width: 760px; } th, td { border-bottom: 1px solid var(--line); padding: 13px 11px; text-align: left; white-space: nowrap; } th { background: #f8fafc; color: var(--muted); font-size: 11px; text-transform: uppercase; } .name { font-weight: 700; }
+/* Mengatur label status kelulusan. */
+.badge { display: inline-block; border-radius: 99px; padding: 5px 10px; font-size: 12px; font-weight: 700; } .pass { background: #dcfce7; color: var(--green); } .fail { background: #fee2e2; color: var(--red); }
+/* Mengatur tautan detail dan catatan. */
+.detail-link { color: var(--blue); font-weight: 700; text-decoration: none; } .note { margin: 17px 0 0; color: var(--muted); font-size: 12px; } .empty { padding: 25px; color: var(--muted); text-align: center; }
+/* Mengatur kartu profil pada halaman detail. */
+.profile-card { display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; margin-bottom: 20px; } .profile-card h2 { margin-top: 4px; font-size: 25px; }
+.total-row td { background: #f8fafc; font-weight: 700; } footer { color: var(--muted); text-align: center; font-size: 12px; }
+/* Menyesuaikan layout pada layar tablet dan ponsel. */
+@media (max-width: 850px) { .form-grid { grid-template-columns: repeat(2, 1fr); } .form-grid label:first-child { grid-column: 1 / -1; } .form-grid .button { width: 100%; } }
+@media (max-width: 560px) { .container { padding: 24px 14px; } .stats { grid-template-columns: 1fr; } .section-heading, .profile-card { align-items: flex-start; flex-direction: column; } .form-grid { grid-template-columns: 1fr; } .form-grid label:first-child { grid-column: auto; } }
